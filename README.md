@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Job Portal Website
 
 A responsive, full-stack job listing platform connecting job seekers with employers. Built with Node.js, Express, MongoDB, and vanilla JavaScript with responsive design.
@@ -224,3 +225,6 @@ This project is open source and available under the MIT License.
 ---
 
 **Built with ❤️ for learning and development**
+=======
+# job-portal-project
+>>>>>>> d02fd0d80bb207fa1cccadb25fd724c8cf8c70d1
