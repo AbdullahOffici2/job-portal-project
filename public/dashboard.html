@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - JobPortal</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>JobPortal</h1>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><span id="userName" class="user-name"></span></li>
+                <li><button onclick="logout()" class="btn-logout">Logout</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Dashboard Section -->
+    <section class="dashboard-section">
+        <div class="container">
+            <div class="dashboard-layout">
+                <!-- Sidebar -->
+                <aside class="dashboard-sidebar">
+                    <div class="sidebar-menu">
+                        <button class="menu-item active" onclick="showTab('profile')">Profile</button>
+                        <button class="menu-item" onclick="showTab('jobs')" id="menuJobs">Job Listings</button>
+                        <button class="menu-item" onclick="showTab('applications')" id="menuApplications">Applications</button>
+                        <button class="menu-item" onclick="showTab('postJob')" id="menuPostJob" style="display:none;">Post Job</button>
+                        <button class="menu-item" onclick="showTab('candidates')" id="menuCandidates" style="display:none;">Candidates</button>
+                    </div>
+                </aside>
+
+                <!-- Main Content -->
+                <main class="dashboard-content">
+                    <!-- Profile Tab -->
+                    <div id="profileTab" class="tab-content active">
+                        <h2>Profile</h2>
+                        <form id="profileForm">
+                            <div class="form-group">
+                                <label for="profileName">Full Name</label>
+                                <input type="text" id="profileName" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="profileEmail">Email</label>
+                                <input type="email" id="profileEmail" disabled>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="profilePhone">Phone</label>
+                                <input type="tel" id="profilePhone">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="profileLocation">Location</label>
+                                <input type="text" id="profileLocation">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="profileBio">Bio</label>
+                                <textarea id="profileBio" rows="4"></textarea>
+                            </div>
+
+                            <!-- Job Seeker Fields -->
+                            <div id="jobSeekerFields">
+                                <div class="form-group">
+                                    <label for="profileResume">Resume URL</label>
+                                    <input type="text" id="profileResume">
+                                </div>
+                            </div>
+
+                            <!-- Employer Fields -->
+                            <div id="employerFields" style="display:none;">
+                                <div class="form-group">
+                                    <label for="companyName">Company Name</label>
+                                    <input type="text" id="companyName">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="companyWebsite">Company Website</label>
+                                    <input type="url" id="companyWebsite">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="companyDescription">Company Description</label>
+                                    <textarea id="companyDescription" rows="4"></textarea>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn-submit">Update Profile</button>
+                        </form>
+                    </div>
+
+                    <!-- Jobs Tab -->
+                    <div id="jobsTab" class="tab-content">
+                        <h2>Job Listings</h2>
+                        <div id="jobsContainer" class="jobs-grid"></div>
+                    </div>
+
+                    <!-- Applications Tab -->
+                    <div id="applicationsTab" class="tab-content">
+                        <h2>My Applications</h2>
+                        <div id="applicationsContainer" class="applications-list"></div>
+                    </div>
+
+                    <!-- Post Job Tab (Employer Only) -->
+                    <div id="postJobTab" class="tab-content">
+                        <h2>Post a New Job</h2>
+                        <form id="postJobForm">
+                            <div class="form-group">
+                                <label for="jobTitle">Job Title</label>
+                                <input type="text" id="jobTitle" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="jobDescription">Job Description</label>
+                                <textarea id="jobDescription" rows="5" required></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="jobResponsibilities">Responsibilities</label>
+                                <textarea id="jobResponsibilities" rows="4"></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="jobQualifications">Qualifications</label>
+                                <textarea id="jobQualifications" rows="4" required></textarea>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="jobType">Job Type</label>
+                                    <select id="jobType" required>
+                                        <option value="">Select Job Type</option>
+                                        <option value="Full-time">Full-time</option>
+                                        <option value="Part-time">Part-time</option>
+                                        <option value="Contract">Contract</option>
+                                        <option value="Internship">Internship</option>
+                                        <option value="Freelance">Freelance</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="jobLocation">Location</label>
+                                    <input type="text" id="jobLocation" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="jobSalaryMin">Min Salary ($)</label>
+                                    <input type="number" id="jobSalaryMin">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="jobSalaryMax">Max Salary ($)</label>
+                                    <input type="number" id="jobSalaryMax">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="jobExperience">Experience Level</label>
+                                <select id="jobExperience">
+                                    <option value="Not Specified">Not Specified</option>
+                                    <option value="Entry Level">Entry Level</option>
+                                    <option value="Mid Level">Mid Level</option>
+                                    <option value="Senior">Senior</option>
+                                </select>
+                            </div>
+
+                            <button type="submit" class="btn-submit">Post Job</button>
+                        </form>
+                    </div>
+
+                    <!-- Candidates Tab (Employer Only) -->
+                    <div id="candidatesTab" class="tab-content">
+                        <h2>Applications Received</h2>
+                        <div id="candidatesContainer" class="applications-list"></div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

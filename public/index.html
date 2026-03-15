@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Portal - Find Your Dream Job</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>JobPortal</h1>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#jobs">Jobs</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="login.html" class="btn-login">Login</a></li>
+                <li><a href="register.html" class="btn-register">Register</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Find Your Dream Job</h1>
+            <p>Connect with top employers and advance your career</p>
+            <div class="search-box">
+                <input type="text" id="searchKeyword" placeholder="Job title, keywords...">
+                <input type="text" id="searchLocation" placeholder="Location">
+                <button onclick="searchJobs()">Search</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Jobs Section -->
+    <section class="jobs-section" id="jobs">
+        <div class="container">
+            <h2>Featured Jobs</h2>
+            
+            <!-- Filters -->
+            <div class="filters">
+                <select id="filterJobType" onchange="applyFilters()">
+                    <option value="">All Job Types</option>
+                    <option value="Full-time">Full-time</option>
+                    <option value="Part-time">Part-time</option>
+                    <option value="Contract">Contract</option>
+                    <option value="Internship">Internship</option>
+                    <option value="Freelance">Freelance</option>
+                </select>
+                
+                <select id="filterExperience" onchange="applyFilters()">
+                    <option value="">All Experience Levels</option>
+                    <option value="Entry Level">Entry Level</option>
+                    <option value="Mid Level">Mid Level</option>
+                    <option value="Senior">Senior</option>
+                </select>
+
+                <input type="number" id="filterSalaryMin" placeholder="Min Salary" onchange="applyFilters()">
+                <input type="number" id="filterSalaryMax" placeholder="Max Salary" onchange="applyFilters()">
+            </div>
+
+            <!-- Jobs List -->
+            <div class="jobs-list" id="jobsList"></div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="about">
+        <div class="container">
+            <h2>Why Choose JobPortal?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>Easy Search</h3>
+                    <p>Advanced filters to find the perfect job match</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Secure</h3>
+                    <p>Your data is protected with industry-leading security</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Real-time Notifications</h3>
+                    <p>Stay updated on application status instantly</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Easy Dashboard</h3>
+                    <p>Manage all your applications in one place</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 JobPortal. All rights reserved.</p>
+            <ul>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Terms of Service</a></li>
+                <li><a href="#">Contact Us</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
